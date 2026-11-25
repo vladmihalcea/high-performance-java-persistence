@@ -3,6 +3,7 @@ package com.vladmihalcea.hpjp.util.providers;
 import com.vladmihalcea.hpjp.util.ReflectionUtils;
 import org.hibernate.dialect.Dialect;
 import org.testcontainers.containers.*;
+import org.testcontainers.utility.DockerImageName;
 
 import java.util.Collections;
 
@@ -25,7 +26,9 @@ public enum Database {
 
 		@Override
 		protected JdbcDatabaseContainer newJdbcDatabaseContainer() {
-			return new PostgreSQLContainer("postgres:15.3");
+			return new PostgreSQLContainer(
+				DockerImageName.parse("pgvector/pgvector:pg18").asCompatibleSubstituteFor("postgres")
+			);
 		}
 	},
 	ORACLE {

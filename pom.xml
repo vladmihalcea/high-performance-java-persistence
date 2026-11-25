@@ -569,6 +569,10 @@
 
         <hypersistence-optimizer.version>2.8.1</hypersistence-optimizer.version>
 
+        <spring-ai.version>2.0.3</spring-ai.version>
+        <micrometer.version>1.17.3</micrometer.version>
+        <jackson-annotations.version>2.21</jackson-annotations.version>
+
         <junit.version>6.0.2</junit.version>
 
         <antlr.version>4.13.1</antlr.version>

@@ -18,7 +18,7 @@ services:
       retries: 60
 
   postgres:
-    image: postgres:18
+    image: pgvector/pgvector:pg18
     container_name: hpjp-postgres
     ports:
       - "5432:5432"
