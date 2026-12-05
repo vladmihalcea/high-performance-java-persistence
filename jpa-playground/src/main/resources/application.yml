@@ -11,7 +11,9 @@ spring:
     # Le schéma est géré par Liquibase : Hibernate se contente de le valider
     hibernate:
       ddl-auto: validate
-    open-in-view: false
+    open-in-view: false # Pour éviter le problème de LazyInitializationException, on peut activer le mode Open Session In View (OSIV) qui maintient la session Hibernate ouverte pendant toute la durée de la requête HTTP. Cependant, cette approche est déconseillée car elle peut entraîner des problèmes de performance et de gestion des transactions. Il est préférable de charger explicitement les associations nécessaires dans le service ou le repository.
+    properties:
+      hibernate.format_sql: true  # Pour formater les requêtes SQL dans les logs
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
@@ -21,4 +23,4 @@ logging:
     # Requêtes SQL générées par Hibernate
     org.hibernate.SQL: debug
     # Valeurs des paramètres bindés (décommenter si besoin)
-    # org.hibernate.orm.jdbc.bind: trace
+    org.hibernate.orm.jdbc.bind: trace
