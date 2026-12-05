@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:19
+    container_name: jpa-playground-postgres
+    ports:
+      # 5433 pour ne pas entrer en conflit avec le Postgres du docker-compose racine (5432)
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: jpa_playground
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    volumes:
+      # Depuis Postgres 18, le volume se monte sur /var/lib/postgresql (et non plus .../data)
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pgdata:
