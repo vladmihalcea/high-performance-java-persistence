@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: jpa-playground
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/jpa_playground
+    username: postgres
+    password: admin
+
+  jpa:
+    # Le schéma est géré par Liquibase : Hibernate se contente de le valider
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+logging:
+  level:
+    # Requêtes SQL générées par Hibernate
+    org.hibernate.SQL: debug
+    # Valeurs des paramètres bindés (décommenter si besoin)
+    # org.hibernate.orm.jdbc.bind: trace
