@@ -6,7 +6,6 @@ import com.vladmihalcea.hpjp.spring.data.query.fetch.domain.Post;
 import com.vladmihalcea.hpjp.spring.data.query.fetch.domain.PostComment;
 import com.vladmihalcea.hpjp.spring.data.query.fetch.repository.PostRepository;
 import com.vladmihalcea.hpjp.spring.data.query.fetch.service.ForumService;
-import com.vladmihalcea.hpjp.util.exception.ExceptionUtil;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -26,7 +25,6 @@ import java.util.List;
 import java.util.stream.LongStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author Vlad Mihalcea
@@ -146,22 +144,33 @@ public class SpringDataJPAJoinFetchPaginationTest extends AbstractSpringTest {
         assertEquals(maxCount, posts.getSize());
     }
 
+    /**
+     * Prior to Hibernate 7.4, this query would apply the pagination in memory
+     * (HHH000104) or, with fail_on_pagination_over_collection_fetch enabled,
+     * throw a HibernateException.
+     * <p>
+     * Since Hibernate 7.4, the pagination is pushed down into a derived table,
+     * so the SQL query uses OFFSET/FETCH and no exception is thrown
+     * even if fail_on_pagination_over_collection_fetch is enabled.
+     */
     @Test
     public void testFindAllWithCommentsByTitleAntiPattern() {
 
         int maxCount = 25;
 
-        try {
-            Page<Post> posts = postRepository.findAllByTitleWithCommentsAntiPattern(
-                "High-Performance Java Persistence %",
-                PageRequest.of(0, maxCount, Sort.by("createdOn", "id"))
-            );
+        Page<Post> posts = postRepository.findAllByTitleWithCommentsAntiPattern(
+            "High-Performance Java Persistence %",
+            PageRequest.of(1, maxCount, Sort.by("createdOn", "id"))
+        );
 
-            assertEquals(maxCount, posts.getSize());
-        } catch (Exception e) {
-            LOGGER.error("In-memory pagination", e);
+        assertEquals(POST_COUNT, posts.getTotalElements());
+        assertEquals(maxCount, posts.getNumberOfElements());
 
-            assertTrue(ExceptionUtil.rootCause(e).getMessage().startsWith("firstResult/maxResults specified with collection fetch"));
+        List<Post> content = posts.getContent();
+        for (int i = 0; i < content.size(); i++) {
+            Post post = content.get(i);
+            assertEquals(maxCount + i + 1L, post.getId());
+            assertEquals(COMMENT_COUNT, post.getComments().size());
         }
     }
 

@@ -95,7 +95,7 @@ public class FailOnPaginationWithCollectionFetchTest extends AbstractTest {
                 from Post p
                 left join fetch p.comments
                 where p.title like :titlePattern
-                order by p.createdOn
+                order by p.createdOn, p.id
                 """, Post.class)
             .setParameter("titlePattern", "High-Performance Java Persistence %")
             .setMaxResults(5)

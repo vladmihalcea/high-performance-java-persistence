@@ -42,7 +42,7 @@ public class SpringDataJPAJoinFetchPaginationConfiguration extends SpringDataJPA
         super.additionalProperties(properties);
         properties.put("hibernate.jdbc.batch_size", "100");
         properties.put("hibernate.order_inserts", "true");
-        //properties.put("hibernate.query.fail_on_pagination_over_collection_fetch", "true");
+        properties.put("hibernate.query.fail_on_pagination_over_collection_fetch", "true");
     }
 
     @Bean
