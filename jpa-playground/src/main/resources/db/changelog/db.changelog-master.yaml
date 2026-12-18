@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-post-table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-diagram-grid-layout-json-table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-jsonb-document-tables.sql
+      relativeToChangelogFile: true
