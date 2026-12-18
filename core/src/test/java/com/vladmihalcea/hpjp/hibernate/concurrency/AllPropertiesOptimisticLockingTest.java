@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -56,10 +58,12 @@ public class AllPropertiesOptimisticLockingTest extends AbstractTest {
                     doInJPA(_entityManager -> {
                         Post _post = _entityManager.find(Post.class, 1L);
                         _post.setTitle("High-Performance JDBC");
+                        _post.setUpdateBy("Bob");
                     });
                 });
 
                 post.setTitle("High-Performance Hibernate");
+                post.setUpdateBy("Alice");
             });
         } catch (Exception expected) {
             LOGGER.error("Throws", expected);
@@ -78,6 +82,10 @@ public class AllPropertiesOptimisticLockingTest extends AbstractTest {
 
         private String title;
 
+        private LocalDateTime createdAt = LocalDateTime.now();
+
+        private String updateBy;
+
         public Long getId() {
             return id;
         }
@@ -92,6 +100,22 @@ public class AllPropertiesOptimisticLockingTest extends AbstractTest {
 
         public void setTitle(String title) {
             this.title = title;
+        }
+
+        public LocalDateTime getCreatedAt() {
+            return createdAt;
+        }
+
+        public void setCreatedAt(LocalDateTime createdAt) {
+            this.createdAt = createdAt;
+        }
+
+        public String getUpdateBy() {
+            return updateBy;
+        }
+
+        public void setUpdateBy(String updateBy) {
+            this.updateBy = updateBy;
         }
     }
 }
